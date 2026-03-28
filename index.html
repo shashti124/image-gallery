@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Gallery</title>
+    <style>
+        .main-img {
+            height: 150px;
+            border-radius: 10px;
+        }
+
+        .Gallery-container {
+            width: 150px;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-slide {
+            display: flex;
+            height: 30px;
+            width: 20px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            border: 1px solid black;
+        }
+
+        .preview-img {
+            height: 40px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 5px;
+
+        }
+
+        .gallery-preview {
+            display: flex;
+            overflow-x: scroll;
+            width: 60%;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="Gallery-container">
+        <span class="btn-slide btn-left" onclick="slideleft()">&lt;</span>
+        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?q=80&w=715&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Image 1" class="main-img" id="mainImg" />
+        <span class="btn-slide btn-right" onclick="slideright()">&gt;</span>
+    </div>
+    <div class="gallery-preview" id="gallery-preview"></div>
+    <script>
+        const IMAGES = [
+            "flower1.jpg",
+            "flower2.avif",
+            "flower3.avif",
+            "flower4.webp",
+            "flower5.jpg",
+            
+        ];
+        let currentIndex = 0;
+
+        function showcurrentIndexImage() {
+            const imgElement = document.getElementById("mainImg");
+            imgElement.src = IMAGES[currentIndex];
+        }
+
+        function slideleft() {
+            if (currentIndex > 0) {
+                currentIndex--;
+            }
+            else {
+                currentIndex = IMAGES.length - 1;
+            }
+
+            showcurrentIndexImage();
+        }
+
+        function slideright() {
+            if (currentIndex < IMAGES.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+            }
+
+            showcurrentIndexImage();
+        }
+
+        function showImage(index) {
+            currentIndex = index;
+            showcurrentIndexImage();
+        }
+
+        function createGalleryPreview() {
+            const Gallerypreviewcontainer = document.getElementById("gallery-preview");
+            Gallerypreviewcontainer.innerHTML = "";
+            for (let i = 0; i < IMAGES.length; i++) {
+                Gallerypreviewcontainer.innerHTML += `<img src="${IMAGES[i]}" class="preview-img" onclick="showImage(${i})" />`;
+            }
+        }
+
+        createGalleryPreview();
+    </script>
+</body>
+
+</html>
